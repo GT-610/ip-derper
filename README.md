@@ -19,7 +19,9 @@ A [Tailscale](https://github.com/tailscale/tailscale) DERP server docker image, 
 ## Prerequisites
 
 - Docker / Podman
-- Or Go 1.21+ for manual compilation
+- Or **Go 1.27.3+** (or **Go 1.26.10+** on the 1.26 branch) for manual compilation
+
+> **Security note:** Go 1.27.3 / 1.26.10 are the first releases that distrust the compromised intermediate CAs ([CVE-2026-111943](https://pkg.go.dev/vuln/GO-2026-6809)). The mitigation is compiled into the binary, so after upgrading the Go toolchain you must **recompile** derper — upgrading the toolchain alone leaves already-built binaries exposed.
 
 ## Installation
 
