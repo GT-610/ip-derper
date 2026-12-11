@@ -148,7 +148,11 @@ docker build -t ip-derper .
 cosign verify ghcr.io/gt-610/ip-derper:latest \
   --certificate-identity-regexp '^https://github.com/GT-610/ip-derper/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
 
+签名以 sigstore bundle 格式存储，校验需要 cosign v3 或更新版本。
+
+```bash
 # 这个镜像里是哪个 Tailscale 版本？（CI 构建会写标签；本地构建只有文件）
 docker inspect --format '{{ index .Config.Labels "com.ip-derper.tailscale-ref" }}' ghcr.io/gt-610/ip-derper:latest
 docker run --rm ghcr.io/gt-610/ip-derper:latest cat /app/tailscale-commit

@@ -149,7 +149,11 @@ Every published image is built from the commit recorded in its labels and signed
 cosign verify ghcr.io/gt-610/ip-derper:latest \
   --certificate-identity-regexp '^https://github.com/GT-610/ip-derper/' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
 
+Signatures are stored in the sigstore bundle format, so verifying needs cosign v3 or newer.
+
+```bash
 # Which Tailscale release is inside this image? (set by CI; local builds only have the file)
 docker inspect --format '{{ index .Config.Labels "com.ip-derper.tailscale-ref" }}' ghcr.io/gt-610/ip-derper:latest
 docker run --rm ghcr.io/gt-610/ip-derper:latest cat /app/tailscale-commit
