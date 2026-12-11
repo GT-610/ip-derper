@@ -124,4 +124,16 @@ jobs:
           DIGEST: ${{ steps.build-and-push.outputs.digest }}
         # This step uses the identity token to provision an ephemeral certificate
         # against the sigstore community Fulcio instance.
-        run: echo "${TAGS}" | xargs -I {} cosign sign --yes {}@${DIGEST}
+        # Rekor occasionally answers 500; that is transient and should not fail a
+        # run whose image has already been pushed.
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3 4 5; do
+            if echo "${TAGS}" | xargs -I {} cosign sign --yes {}@"${DIGEST}"; then
+              exit 0
+            fi
+            echo "::warning::cosign sign failed on attempt ${attempt}"
+            sleep $((attempt * 15))
+          done
+          echo "::error::cosign sign failed after 5 attempts"
+          exit 1
